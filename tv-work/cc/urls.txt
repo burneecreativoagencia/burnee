@@ -1,7 +1,0 @@
-src="/videos/ai-creative-challenge-buenos-aires.mp4"
-src="/videos/general-background.mp4"
-"/videos/ai-creative-challenge-amsterdam.mp4"
-"/videos/ai-creative-challenge-buenos-aires.mp4"
-"/videos/ai-creative-challenge-la.mp4"
-"/videos/ai-creative-challenge-new-york.mp4"
-"/videos/ai-creative-challenge-tokyo.mp4"

@@ -393,13 +393,13 @@
     {medio:'YouTube · Lucciano Art',fecha:'Nov 2026',titulo:'Cine con IA: el proceso real de producción',
      texto:'Del desglose de guión al montaje final: cómo se hace una película con inteligencia artificial, etapa por etapa.',youtube:'3VAjfeNKsY8',link:''},
     {medio:'Google × The One Club for Creativity',fecha:'Oct 2026',titulo:'Representa a Argentina en el mundial de Google y The One Club',
-     texto:'Lucciano ganó el AI Creative Challenge en Buenos Aires y compite por Argentina en la final mundial de Nueva York, en febrero de 2027, con 16 países.',youtube:'',logo:'google',link:'https://creativechallenge.ai'}
+     texto:'Lucciano ganó el AI Creative Challenge en Buenos Aires y compite por Argentina en la final mundial de Nueva York, en febrero de 2027, con 16 países. Fragmento del film oficial de la noche.',youtube:'',logo:'google',video:'video/google-ai-challenge.mp4',link:'https://creativechallenge.ai'}
   ];
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.getElementById('press-list').innerHTML=PRENSA.map(n=>{
     if(n.video){
       const v='<video controls playsinline preload="none" poster="'+n.video.replace('.mp4','.jpg')+'" src="'+n.video+'"></video>';
-      return '<div class="p-item"><div class="p-thumb">'+v+'</div><div class="p-body"><div class="p-meta"><span>'+esc(n.medio)+'</span><span class="d">'+esc(n.fecha)+'</span></div><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.texto)+'</p><div class="go">▶ Mirá el fragmento</div></div></div>';
+      return '<div class="p-item"><div class="p-thumb">'+v+'</div><div class="p-body"><div class="p-meta"><span>'+esc(n.medio)+'</span><span class="d">'+esc(n.fecha)+'</span></div><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.texto)+'</p><div class="go">▶ Mirá el fragmento'+(n.link?' · <a href="'+n.link+'" target="_blank" rel="noopener" style="color:inherit">Ver nota ↗</a>':'')+'</div></div></div>';
     }
     const url=n.youtube?'https://www.youtube.com/watch?v='+n.youtube:n.link;
     const thumb=n.youtube
