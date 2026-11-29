@@ -119,6 +119,7 @@
   a.p-item:hover .p-thumb img{transform:scale(1.05)}
   .p-thumb .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
   .p-thumb .mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;font-family:var(--font-display);font-weight:700;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.02em;color:rgba(255,255,255,.85)}
+  .p-thumb video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
   .p-thumb img.shot{object-position:center;background:#fff}
   .p-thumb .mark.logo{gap:18px}
   .p-thumb .glogo{width:clamp(56px,7vw,84px);height:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.4))}
@@ -380,13 +381,15 @@
 <script>
   // 📰 Notas de prensa (la más nueva primero)
   const PRENSA=[
+    {medio:'Tveo Tecno · Supercanal',fecha:'26 Nov 2026',titulo:'Hacer cine con IA',
+     texto:'Entrevista en el ciclo de tecnología de Supercanal sobre el cine con inteligencia artificial y la final de Google en Nueva York. Fragmento.',video:'video/tveo-tecno.mp4',youtube:'',link:''},
     {medio:'FLAT',fecha:'20 Nov 2026',titulo:'Charla “Cine con IA”',
      texto:'Quince minutos sobre continuidad, directores que rechazan la IA y cómo competir de igual a igual con el mercado internacional.',youtube:'xXYsi1mfYdQ',link:''},
+    {medio:'Canal 7 Mendoza · Hola Mza',fecha:'18 Nov 2026',titulo:'Hacer cine con IA en 10 minutos',
+     texto:'Lucciano Art en el estudio de Hola Mza: cómo es competir creando cine con IA contra reloj, organizado por The One Club for Creativity y Google. Fragmento.',video:'video/canal7-hola-mza.mp4',youtube:'',link:''},
     {medio:'Diario UNO',fecha:'15 Nov 2026',titulo:'Hacer cine con IA en 10 minutos: un mendocino fue premiado por Google y competirá en Nueva York',
      texto:'Entrevista a Lucciano Art sobre el AI Creative Challenge, Burnee Creativo y sus películas hechas con inteligencia artificial.',youtube:'',img:'img/diario-uno.jpg',
      link:'https://www.diariouno.com.ar/emprendedores/hacer-cine-ia-10-minutos-un-mendocino-fue-premiado-google-y-competira-nueva-york-n1612483'},
-    // Canal 7: cuando esté subida la entrevista, completá youtube con el ID y descomentá esta línea.
-    // {medio:'Canal 7 Mendoza',fecha:'Nov 2026',titulo:'Cine hecho con inteligencia artificial desde Mendoza',texto:'Lucciano Art en el 7: cómo dirige películas con IA y por qué el talento sigue siendo humano.',youtube:'',link:''},
     {medio:'YouTube · Lucciano Art',fecha:'Nov 2026',titulo:'Cine con IA: el proceso real de producción',
      texto:'Del desglose de guión al montaje final: cómo se hace una película con inteligencia artificial, etapa por etapa.',youtube:'3VAjfeNKsY8',link:''},
     {medio:'Google × The One Club for Creativity',fecha:'Oct 2026',titulo:'Representa a Argentina en el mundial de Google y The One Club',
@@ -394,6 +397,10 @@
   ];
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.getElementById('press-list').innerHTML=PRENSA.map(n=>{
+    if(n.video){
+      const v='<video controls playsinline preload="none" poster="'+n.video.replace('.mp4','.jpg')+'" src="'+n.video+'"></video>';
+      return '<div class="p-item"><div class="p-thumb">'+v+'</div><div class="p-body"><div class="p-meta"><span>'+esc(n.medio)+'</span><span class="d">'+esc(n.fecha)+'</span></div><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.texto)+'</p><div class="go">▶ Mirá el fragmento</div></div></div>';
+    }
     const url=n.youtube?'https://www.youtube.com/watch?v='+n.youtube:n.link;
     const thumb=n.youtube
       ?'<img loading="lazy" src="https://i.ytimg.com/vi/'+n.youtube+'/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+n.youtube+'/hqdefault.jpg\'" alt="'+esc(n.titulo)+'"><div class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0c0710"><path d="M8 5v14l11-7z"/></svg></div>'
