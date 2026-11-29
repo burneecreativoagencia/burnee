@@ -29,7 +29,7 @@ jobs:
           for f in src/*.mp4; do
             id=$(basename "$f" .mp4)
             ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of json "$f" > "tv-work/$id.probe.json"
-            ffmpeg -v error -i "$f" -vf "fps=1/45,scale=480:-2" -q:v 6 "tv-work/frames/${id}_%03d.jpg"
+            ffmpeg -v error -i "$f" -vf "fps=1/45,scale=480:-2,format=yuvj420p" -q:v 6 "tv-work/frames/${id}_%03d.jpg" || echo "frames fallo $id"
           done
           cat > tr.py <<'PY'
           import sys, glob, os
