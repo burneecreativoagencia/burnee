@@ -48,10 +48,18 @@ jobs:
         if: hashFiles('tv-work/cc-cut.txt') != ''
         run: |
           mkdir -p video
-          read -r start end < tv-work/cc-cut.txt
-          dur=$(python3 -c "print($end-$start)")
-          ffmpeg -nostdin -v error -y -ss "$start" -i src/film.mp4 -t "$dur" -vf "scale='min(1280,iw)':-2,format=yuv420p" -c:v libx264 -preset slow -crf 24 -c:a aac -b:a 128k -af loudnorm=I=-14 -movflags +faststart video/google-ai-challenge.mp4
-          ffmpeg -nostdin -v error -y -ss 2 -i video/google-ai-challenge.mp4 -frames:v 1 -vf "scale=960:-2" -q:v 4 video/google-ai-challenge.jpg
+          python3 - <<'P'
+          import subprocess
+          segs=[tuple(map(float,l.split())) for l in open('tv-work/cc-cut.txt') if l.strip()]
+          fc='';ins=''
+          for i,(a,b) in enumerate(segs):
+            d=b-a
+            fc+=f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.3,fade=t=out:st={d-0.3}:d=0.3[v{i}];[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.3,afade=t=out:st={d-0.3}:d=0.3[a{i}];"
+            ins+=f"[v{i}][a{i}]"
+          fc+=f"{ins}concat=n={len(segs)}:v=1:a=1[v][a];[v]format=yuv420p[vo];[a]loudnorm=I=-14[ao]"
+          subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-i','src/film.mp4','-filter_complex',fc,'-map','[vo]','-map','[ao]','-c:v','libx264','-preset','slow','-crf','22','-c:a','aac','-b:a','128k','-ar','48000','-movflags','+faststart','video/google-ai-challenge.mp4'],check=True)
+          P
+          ffmpeg -nostdin -v error -y -ss 5 -i video/google-ai-challenge.mp4 -frames:v 1 -vf "scale=848:-2" -q:v 4 video/google-ai-challenge.jpg
       - name: save
         if: always()
         run: |
