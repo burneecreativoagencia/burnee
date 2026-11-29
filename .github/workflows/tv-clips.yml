@@ -11,6 +11,9 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - name: Herramientas
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
@@ -32,17 +35,19 @@ jobs:
             ffmpeg -v error -i "$f" -vf "fps=1/45,scale=480:-2,format=yuvj420p" -q:v 6 "tv-work/frames/${id}_%03d.jpg" || echo "frames fallo $id"
           done
           cat > tr.py <<'PY'
-          import sys, glob, os
+          import sys, glob, os, subprocess, numpy as np
           from faster_whisper import WhisperModel
           m = WhisperModel("small", device="cpu", compute_type="int8")
           for f in sorted(glob.glob("src/*.mp4")):
               id = os.path.basename(f)[:-4]
-              segs, _ = m.transcribe(f, language="es", vad_filter=True)
+              raw = subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","1","-ar","16000","-f","s16le","-"],capture_output=True).stdout
+              audio = np.frombuffer(raw, np.int16).astype(np.float32)/32768.0
+              segs, _ = m.transcribe(audio, language="es", vad_filter=True)
               with open(f"tv-work/{id}.txt", "w") as o:
                   for s in segs:
                       o.write(f"[{s.start:8.2f} - {s.end:8.2f}] {s.text.strip()}\n")
           PY
-          python tr.py
+          python tr.py || echo 'transcripcion fallo'
       - name: Cortar fragmentos
         if: ${{ hashFiles('tv-work/cuts.txt') != '' }}
         run: |
@@ -54,6 +59,7 @@ jobs:
           done < tv-work/cuts.txt
           ls -la video
       - name: Guardar resultados
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
