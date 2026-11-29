@@ -91,7 +91,7 @@
   /* ORIGINALS */
   .originals{text-align:center;border-top:1px solid var(--line);background:radial-gradient(circle at 50% 0%,rgba(162,79,208,.22),transparent 55%),linear-gradient(180deg,var(--ink-2),var(--ink))}
   .originals .inner{max-width:1000px;margin:0 auto}
-  .originals h2 .grad2{background:linear-gradient(100deg,var(--gold),var(--purple-glow));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .originals h2 .grad2,.reel h2 .grad2{background:linear-gradient(100deg,var(--gold),var(--purple-glow));-webkit-background-clip:text;background-clip:text;color:transparent}
   .originals p.phrase{color:var(--muted);font-size:clamp(16px,2.2vw,22px);line-height:1.6;margin:22px auto 0;max-width:640px}
   .orig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:46px}
   @media(max-width:560px){.orig-grid{grid-template-columns:1fr}}
@@ -146,6 +146,11 @@
   .v-card .ep{position:absolute;left:14px;right:14px;bottom:14px}
   .v-card .ep span{display:block;font-family:var(--font-display);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
   .v-card .ep b{display:block;margin-top:4px;font-family:var(--font-display);font-weight:600;font-size:15px;color:#fff}
+  /* REEL */
+  .reel .inner{max-width:1100px;margin:0 auto;text-align:center}
+  .reel-frame{position:relative;margin-top:34px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03)}
+  .reel-frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+  .reel-frame .sound{position:absolute;right:16px;bottom:16px;padding:9px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(12,7,16,.55);backdrop-filter:blur(8px);color:#fff;font-family:var(--font-display);font-size:13px;cursor:pointer}
   /* FOUNDER */
   .founder-wrap{background:linear-gradient(180deg,var(--ink),var(--ink-2));border-top:1px solid var(--line)}
   .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center;max-width:1280px;margin:0 auto}
@@ -230,6 +235,22 @@
     <span class="m">CINEMÁTICO <b>·</b> PUBLICITARIO <b>·</b> NARRATIVO <b>·</b> MICRO-DRAMAS <b>·</b> BRAND UNIVERSES <b>·</b> AI-DRIVEN <b>·</b></span>
   </div>
 </div>
+<!-- ============ REEL ============ -->
+<section class="block reel" id="reel">
+  <div class="inner reveal">
+    <div class="kicker" style="justify-content:center">Reel · Ventana Sur 2026</div>
+    <h2 class="big">Cine con IA,<br><span class="grad2">hecho en Mendoza.</span></h2>
+    <div class="reel-frame">
+      <video id="reel-video" src="video/ventana-sur.mp4" poster="video/ventana-sur.jpg" muted loop playsinline preload="metadata"></video>
+      <button class="sound" type="button" id="reel-sound">🔊 Activar sonido</button>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{const v=document.getElementById('reel-video'),b=document.getElementById('reel-sound');if(!v)return;
+ if('IntersectionObserver' in window){new IntersectionObserver(e=>e.forEach(x=>{x.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.35}).observe(v)}else{v.controls=true}
+ b.addEventListener('click',()=>{v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{});v.controls=true}b.textContent=v.muted?'🔊 Activar sonido':'🔇 Silenciar'});})();
+</script>
 <!-- ============ TIPOS DE VIDEO — título + frase ============ -->
 <section class="block types" id="servicios">
   <div class="inner reveal">
