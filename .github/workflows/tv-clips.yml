@@ -19,7 +19,7 @@ jobs:
         run: |
           mkdir -p src
           for id in 1SDwl5HEjSfGkWFCrN91wuR8kG9mWqGfA 1hjmm4Z-qYSEVo7giVrq6jfnNFiYB7e3j 18hFlZ0JyV04qx8Wzi1WFUgv_Cs5XIDzr 18pyiF8WLwEiA0Rna4knA26oI1SmdDiEV 10wLStB9NY6vPuQkq9UlDCZeDcb-ongM_; do
-            gdown -q --id "$id" -O "src/$id.mp4"
+            gdown -q "$id" -O "src/$id.mp4"
           done
           ls -la src
       - name: Analizar (frames y transcripción)
@@ -59,4 +59,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tv-work video 2>/dev/null || true
           git commit -m "tv-clips: resultados" || exit 0
-          git push
+          git pull --rebase -q origin claude/project-thread-sltvxp && git push
