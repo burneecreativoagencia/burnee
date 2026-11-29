@@ -63,6 +63,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tv-work video 2>/dev/null || true
+          git add tv-work; [ -d video ] && git add video || true
           git commit -m "tv-clips: resultados" || exit 0
           git pull --rebase -q origin claude/project-thread-sltvxp && git push
