@@ -1,0 +1,71 @@
+[    0.30 -     9.31] Siga por favor.
+[    9.31 -    16.29] Hola Luciano, ¿cómo estás? ¿Te habla Facu? ¿Me escuchas?
+[   16.29 -    24.69] Entramos después de la quinela que está en la tanda, yo no la escucho.
+[   24.69 -    35.20] Bien, bien.
+[   51.20 -    55.20] Le pongo a vos ahí.
+[   73.20 -    76.93] Ahora entramos.
+[   76.93 -    80.93] ¿A qué salen los niños?
+[   80.93 -    84.93] Dos, y siete, siete, siete, siete, siete, siete.
+[   84.93 -    88.93] Segundo, y siete, y siete, y siete.
+[   88.93 -    90.93] Vamos.
+[   90.93 -   111.49] Vamos.
+[  111.49 -   113.49] Vamos.
+[  113.49 -   117.49] Cuando te agarró la tapa fue marido.
+[  117.49 -   119.49] Una que te engañe.
+[  125.49 -   147.85] Y abrimos el segundo bloque de TV O Tecnó para hablar sobre la inteligencia artificial
+[  147.85 -   150.65] en el mundo del cine.
+[  150.65 -   157.25] Estamos muy lejos de que las películas que vayamos a ver al cine sean hechas 100% con inteligencia
+[  157.25 -   163.61] artificial, de que los actores no digan que pierdan su trabajo pero estén reducidos o más
+[  163.61 -   169.13] limitados de que los dobles de riesgo, por ejemplo, ya no sean parte habitual del cine.
+[  169.13 -   174.85] Todo esto lo vamos a hablar con Luciano Baca, justamente el desarrollador, creador y además
+[  174.85 -   179.89] ha ganado una competencia en Google y va a representar a la Argentina en Nueva York
+[  180.01 -   185.51] Luciano, cómo estás el gusto de saludarte Facundo, por acá.
+[  185.51 -   190.51] Todo bien el gusto de saludarte, bueno, empezábamos hablando de esto, de los grandes cambios que
+[  190.51 -   196.35] la inteligencia artificial trae en el cine, cómo es hacer cine con inteligencia artificial,
+[  196.35 -   234.10] contarnos tu experiencia desde el otro lado.
+[  234.10 -   238.78] Doble click, pantalla grande, una película en Puerto Rico, de qué trata la película
+[  238.78 -   244.14] y con qué recursos las es, cuánta gente participa de tu equipo ahí para la producción.
+[  283.10 -   295.42] Bien, bien, pero sí, empecemos a hablar de el cine con inteligencia artificial y en este caso
+[  295.42 -   300.46] de el premio que recibiste de Google, cómo fue esa competencia, qué tuviste que hacer.
+[  300.46 -   343.98] Bien, a ver ahí si te dejé de escuchar Luciano, si me tomás bien.
+[  343.98 -   390.71] Bien, de ahí el jurado vota, el jurado de gente de Google que decidió optó por tu proyecto,
+[  390.75 -   396.11] qué es lo que vos crees, que lo hizo distinto o diferencial al resto para que hagan elegido tuyo.
+[  396.11 -   442.70] ¿Y qué podemos esperar de esta nueva era de contenidos?
+[  442.70 -   446.82] ¿En qué nos va a sorprender? ¿En qué nos va a atrapar como espectadores del otro lado?
+[  446.82 -   498.53] Bien, y ahora pasaste a una gran final que va a ser en febrero, viajase a Nueva York,
+[  498.53 -   502.41] ¿cuáles son los desafíos para competir y ganar esa final?
+[  502.41 -   548.08] ¿Cómo te preparas? ¿En qué consiste esa preparación?
+[  548.68 -   591.21] Bien, ¿en qué momento te topaste con la inteligencia artificial, qué año fue y qué pensaste esa primera vez?
+[  591.21 -   643.22] Bien, al principio de la entrevista hablaste de que la IA democratiza el proceso de hacer cine,
+[  643.22 -   647.98] ¿era imposible para los pequeños productores pensar en hacer una película?
+[  647.98 -   721.95] Bien, sí, tenés dos cortometrajes que están participando en distintos festivales,
+[  721.95 -   797.98] ¿cómo les está yendo? ¿De qué tratan esos cortometrajes?
+[  797.98 -   804.30] Bien, con respecto al entrenamiento, hiciste mucho encapié en el tiempo,
+[  804.30 -   809.90] en que te entrenas como un deportista y sobre todo a la presión porque vas contra reloj todo el tiempo.
+[  809.90 -   814.70] ¿Cómo entrenas? Bajar el ritmo ahí, es decir, teclear más rápido,
+[  814.70 -   818.10] prontear más rápido, ¿qué es lo que tenés que hacer más rápido?
+[  818.22 -   823.66] Y durante la competencia el jurado tiene un flujo real de lo que va pasando,
+[  823.66 -   866.09] te va midiendo en tiempo real lo que está pasando en tu computadora, lo proyectan, no lo proyectan.
+[  866.09 -   913.63] Bien, me meto con el tema de los trabajos,
+[  913.63 -   973.38] peligran muchos trabajos con respecto a la inteligencia artificial en la industria del cine o no.
+[  973.38 -   977.90] Ahí nos metemos un poquito para aquel que está buscando en inteligencia artificial trabajo,
+[  977.90 -  1017.41] ¿qué tiene que tener un buen perfil en LinkedIn, en qué plataforma está?
+[ 1017.41 -  1022.57] Bien. La inteligencia artificial va a poder, Luciano,
+[ 1022.57 -  1027.25] reemplazar el talento humano, esa capacidad creativa que tiene la persona,
+[ 1027.25 -  1075.22] el director, el programador o no.
+[ 1075.22 -  1089.70] Bien. ¿Cuáles son las inteligencias artificiales que usas vos para tu día a día cotidiano,
+[ 1089.70 -  1127.07] resolutivo y también para hacer cine?
+[ 1127.07 -  1132.19] Bien, perfecto. Luciano, ha sido interesantísimo charlar con vos,
+[ 1132.19 -  1138.07] obviamente el reconocimiento por la distinción de Google y por pasar a un gran final que se va a
+[ 1138.07 -  1142.71] realizar en febrero, el mejor de los éxitos, iremos teniendo seguimiento de tu caso.
+[ 1142.71 -  1156.50] ¿Hay alguna compañía o algún proyecto antes de despedirnos que te quite el sueño que quieras
+[ 1156.50 -  1197.46] hacer, que aneles? Bien, sería fantástico y esperemos que se termine cumpliendo ese sueño
+[ 1197.46 -  1200.70] que tenés por delante, vas recontra encaminado. Luciano, muchas gracias.
+[ 1200.70 -  1209.29] Hasta allí la palabra de Luciano Vaca, director creativo, Luciano Art, así figura y que
+[ 1209.29 -  1214.05] lógicamente viajó a los Estados Unidos para una competencia internacional de Google.
+[ 1214.05 -  1219.69] La primera competencia de Google con respecto a directores de cine y inteligencia artificial
+[ 1219.69 -  1225.25] quedó seleccionado dentro de los 16 finalistas y ahora en febrero es la gran final,
+[ 1225.37 -  1229.57] va a estar el director creativo de Disney, por ejemplo, compitiendo contra Luciano,
+[ 1229.57 -  1235.81] así que le decíamos el mejor de los éxitos, hacer cine con menos recursos, pero con la misma
+[ 1235.81 -  1242.81] magnitud y la misma potencia visual, es posible y ya lo están demostrando estos directores creativos.
+[ 1242.81 -  1246.81] Nosotros hacemos una nueva pausa y ya volvemos con más Teveo Tecno.
