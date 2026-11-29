@@ -55,8 +55,8 @@ jobs:
           while read -r id start end name crop; do
             [ -z "$id" ] && continue
             pre=""; [ -n "$crop" ] && pre="crop=$crop,"
-            ffmpeg -v error -y -ss "$start" -to "$end" -i "src/$id.mp4" -vf "${pre}scale='min(1280,iw)':-2,format=yuv420p" -c:v libx264 -preset slow -crf 24 -c:a aac -b:a 128k -af loudnorm=I=-14 -movflags +faststart "video/$name.mp4"
-            ffmpeg -v error -y -ss 3 -i "video/$name.mp4" -frames:v 1 -vf "scale=960:-2" -q:v 4 "video/$name.jpg"
+            dur=$(python3 -c "print($end-$start)"); ffmpeg -nostdin -v error -y -ss "$start" -i "src/$id.mp4" -t "$dur" -vf "${pre}scale='min(1280,iw)':-2,format=yuv420p" -c:v libx264 -preset slow -crf 24 -c:a aac -b:a 128k -af loudnorm=I=-14 -movflags +faststart "video/$name.mp4"
+            ffmpeg -nostdin -v error -y -ss 3 -i "video/$name.mp4" -frames:v 1 -vf "scale=960:-2" -q:v 4 "video/$name.jpg"
           done < tv-work/cuts.txt
           ls -la video
       - name: Guardar resultados
