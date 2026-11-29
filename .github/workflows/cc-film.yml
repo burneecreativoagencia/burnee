@@ -1,0 +1,61 @@
+name: cc-film
+on:
+  push:
+    branches: [claude/project-thread-sltvxp]
+    paths: ['.github/workflows/cc-film.yml','tv-work/cc-cut.txt']
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: claude/project-thread-sltvxp }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null && pip -q install faster-whisper numpy
+      - name: fetch
+        run: |
+          mkdir -p tv-work/cc src
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"
+          curl -sL -A "$UA" https://creativechallenge.ai/ -o src/page.html
+          cp src/page.html tv-work/cc/page.html
+          grep -oE "(https?:)?//[^\"' )]+\.(mp4|webm|mov|m3u8)[^\"' )]*|src=\"[^\"]+\.(mp4|webm)[^\"]*\"" src/page.html | sort -u > tv-work/cc/urls.txt || true
+          for js in $(grep -oE "/_next/static/[^\"']+\.js|/assets/[^\"']+\.js" src/page.html | sort -u); do curl -sL -A "$UA" "https://creativechallenge.ai$js" | grep -oE "(https?:)?//[^\"' )]+\.(mp4|webm|m3u8)[^\"' )]*|\"/[^\"]+\.(mp4|webm)\"" ; done | sort -u >> tv-work/cc/urls.txt || true
+          cat tv-work/cc/urls.txt
+          u=$(grep -m1 -oE "[^\"' ]+\.mp4[^\"' ]*" tv-work/cc/urls.txt | sed 's/^src=//; s/"//g')
+          case "$u" in //*) u="https:$u";; /*) u="https://creativechallenge.ai$u";; http*) ;; *) u="https://creativechallenge.ai/$u";; esac
+          echo "URL=$u"; echo "$u" > tv-work/cc/chosen.txt
+          curl -sL -A "$UA" "$u" -o src/film.mp4 && ls -la src/film.mp4
+          ffprobe -v error -show_entries format=duration:stream=codec_type,width,height -of compact src/film.mp4 | tee tv-work/cc/probe.txt
+      - name: analyze
+        if: hashFiles('tv-work/cc-cut.txt') == ''
+        run: |
+          mkdir -p tv-work/cc/frames
+          ffmpeg -nostdin -v error -i src/film.mp4 -vf "fps=1/4,scale=320:-2,format=yuvj420p" tv-work/cc/frames/f%03d.jpg || echo frames-fail
+          python3 - <<'P'
+          import subprocess,numpy as np
+          from faster_whisper import WhisperModel
+          a=subprocess.run(['ffmpeg','-nostdin','-v','error','-i','src/film.mp4','-f','s16le','-ac','1','-ar','16000','-'],capture_output=True).stdout
+          x=np.frombuffer(a,np.int16).astype(np.float32)/32768
+          m=WhisperModel('small',compute_type='int8')
+          segs,info=m.transcribe(x,vad_filter=False)
+          with open('tv-work/cc/film.txt','w') as f:
+            f.write(f'lang={info.language}\n')
+            for s in segs: f.write(f'{s.start:7.1f} {s.end:7.1f} {s.text}\n')
+          P
+          cat tv-work/cc/film.txt
+      - name: cut
+        if: hashFiles('tv-work/cc-cut.txt') != ''
+        run: |
+          mkdir -p video
+          read -r start end < tv-work/cc-cut.txt
+          dur=$(python3 -c "print($end-$start)")
+          ffmpeg -nostdin -v error -y -ss "$start" -i src/film.mp4 -t "$dur" -vf "scale='min(1280,iw)':-2,format=yuv420p" -c:v libx264 -preset slow -crf 24 -c:a aac -b:a 128k -af loudnorm=I=-14 -movflags +faststart video/google-ai-challenge.mp4
+          ffmpeg -nostdin -v error -y -ss 2 -i video/google-ai-challenge.mp4 -frames:v 1 -vf "scale=960:-2" -q:v 4 video/google-ai-challenge.jpg
+      - name: save
+        if: always()
+        run: |
+          git config user.name "github-actions"; git config user.email "github-actions@users.noreply.github.com"
+          git add tv-work; [ -d video ] && git add video || true
+          git commit -qm "cc-film: resultados" || exit 0
+          git pull --rebase -q origin claude/project-thread-sltvxp && git push
