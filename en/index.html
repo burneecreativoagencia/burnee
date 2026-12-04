@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burnee Creativo — AI Filmmaking · The Future is Now</title>
+<meta name="description" content="Burnee Creativo · AI film studio in Mendoza, Argentina. Cinematic, commercial and narrative content made with human-directed artificial intelligence.">
+<link rel="alternate" hreflang="es" href="https://burneecreativo.com.ar/">
+<link rel="alternate" hreflang="en" href="https://burneecreativo.com.ar/en/">
+<link rel="alternate" hreflang="x-default" href="https://burneecreativo.com.ar/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --purple:#6B2D8B;--purple-deep:#3d1653;--purple-glow:#a24fd0;
+    --gold:#F5A623;--gold-soft:#ffce6b;
+    --ink:#0c0710;--ink-2:#160b1e;--card:#1a0f24;
+    --paper:#f7f2fb;--muted:#b9a7c9;
+    --line:rgba(255,255,255,.09);
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--paper);font-family:var(--font-body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--gold);color:var(--ink)}
+  .progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--purple-glow),var(--gold));z-index:200;transition:width .1s linear}
+  nav.top{position:fixed;top:0;left:0;width:100%;z-index:150;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,5vw,64px);mix-blend-mode:difference}
+  .brand{font-family:var(--font-display);font-weight:700;font-size:22px;letter-spacing:-.5px;color:#fff;display:flex;align-items:center;gap:10px}
+  .brand .dot{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.3px;opacity:.85;transition:opacity .3s}
+  .nav-links a:hover{opacity:1}
+  @media(max-width:760px){.nav-links{display:none}}
+  .lang{display:flex;gap:4px;align-items:center;font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:1px;color:#fff;margin-left:28px}
+  .lang a{color:#fff;text-decoration:none;opacity:.5;padding:4px 6px;transition:opacity .3s}
+  .lang a:hover{opacity:1}
+  .lang a.on{opacity:1;border-bottom:2px solid #fff}
+  .nav-right{display:flex;align-items:center}
+  @media(max-width:760px){.lang{margin-left:0}}
+  /* HERO */
+  .hero{position:relative;height:100vh;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;overflow:hidden;padding-bottom:clamp(70px,10vh,120px)}
+  .hero-fallback{position:absolute;inset:0;z-index:0;
+    background:
+      radial-gradient(circle at 20% 20%,rgba(162,79,208,.55),transparent 45%),
+      radial-gradient(circle at 82% 70%,rgba(245,166,35,.35),transparent 50%),
+      linear-gradient(160deg,var(--ink) 0%,var(--purple-deep) 55%,var(--ink) 100%);
+    animation:drift 16s ease-in-out infinite alternate}
+  @keyframes drift{from{filter:hue-rotate(0deg) saturate(1)}to{filter:hue-rotate(18deg) saturate(1.25)}}
+  /* YouTube background */
+  .yt-bg{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+  .yt-bg iframe{position:absolute;top:50%;left:50%;width:100vw;height:56.25vw;min-height:100vh;min-width:177.78vh;transform:translate(-50%,-50%);border:0;opacity:1}
+  .hero-overlay{position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:
+      linear-gradient(180deg,rgba(12,7,16,.35) 0%,rgba(12,7,16,0) 22%,rgba(12,7,16,0) 45%,rgba(12,7,16,.6) 78%,rgba(12,7,16,.94) 100%),
+      radial-gradient(120% 80% at 50% 40%,transparent 55%,rgba(12,7,16,.5) 100%)}
+  .hero-grain{position:absolute;inset:0;z-index:2;opacity:.06;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .hero-inner{position:relative;z-index:3;padding:0 clamp(20px,5vw,64px);max-width:1000px;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-soft);margin-bottom:26px;opacity:0;animation:fadeUp .9s .2s forwards}
+  .eyebrow .line{width:34px;height:1px;background:var(--gold)}
+  h1.mega{font-family:var(--font-display);font-weight:700;font-size:clamp(40px,7.5vw,104px);line-height:.94;letter-spacing:-.03em;color:#fff}
+  h1.mega .row{display:block;overflow:hidden}
+  h1.mega .row span{display:inline-block;transform:translateY(110%);animation:reveal 1s cubic-bezier(.16,1,.3,1) forwards}
+  h1.mega .row:nth-child(2) span{animation-delay:.12s}
+  h1.mega .row:nth-child(3) span{animation-delay:.24s}
+  .grad{background:linear-gradient(100deg,var(--gold),var(--purple-glow));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{margin:26px 0 0;max-width:540px;font-size:clamp(15px,2vw,19px);color:#eadff5;line-height:1.6;opacity:0;animation:fadeUp 1s .55s forwards}
+  .hero-cta{margin-top:36px;display:flex;gap:16px;justify-content:flex-start;flex-wrap:wrap;opacity:0;animation:fadeUp 1s .7s forwards}
+  .btn{font-family:var(--font-display);font-weight:600;font-size:15px;padding:16px 30px;border-radius:50px;text-decoration:none;display:inline-flex;align-items:center;gap:10px;transition:transform .25s,box-shadow .25s;cursor:pointer;border:none}
+  .btn-gold{background:var(--gold);color:var(--ink);box-shadow:0 8px 30px rgba(245,166,35,.35)}
+  .btn-gold:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 40px rgba(245,166,35,.5)}
+  .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px)}
+  .btn-ghost:hover{background:rgba(255,255,255,.14);transform:translateY(-3px)}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:3;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeUp 1s 1.1s forwards}
+  .scroll-hint .mouse{width:22px;height:36px;border:1.5px solid var(--muted);border-radius:12px;position:relative}
+  .scroll-hint .mouse::after{content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:7px;border-radius:2px;background:var(--gold);animation:wheel 1.6s infinite}
+  @keyframes wheel{0%{opacity:1;top:6px}70%{opacity:0;top:16px}100%{opacity:0}}
+  @keyframes reveal{to{transform:translateY(0)}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,166,35,.45)}70%{box-shadow:0 0 0 26px rgba(245,166,35,0)}100%{box-shadow:0 0 0 0 rgba(245,166,35,0)}}
+  .marquee{border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);overflow:hidden;background:var(--ink-2);padding:20px 0}
+  .marquee-track{display:flex;gap:56px;white-space:nowrap;width:max-content;animation:scrollx 24s linear infinite;font-family:var(--font-display);font-size:clamp(18px,3vw,30px);font-weight:600;color:rgba(255,255,255,.5)}
+  .marquee-track .m{display:inline-flex;align-items:center;gap:56px}
+  .marquee-track b{color:var(--gold)}
+  @keyframes scrollx{to{transform:translateX(-50%)}}
+  section.block{padding:clamp(70px,10vw,140px) clamp(20px,5vw,64px);position:relative}
+  .kicker{font-family:var(--font-display);font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:12px}
+  .kicker .num{color:var(--purple-glow)}
+  h2.big{font-family:var(--font-display);font-weight:700;font-size:clamp(32px,5.5vw,68px);line-height:1.02;letter-spacing:-.02em}
+  /* TIPOS DE VIDEO — minimal (título + frase) */
+  .types{text-align:center;border-top:1px solid var(--line)}
+  .types .inner{max-width:900px;margin:0 auto}
+  .types p.phrase{color:var(--muted);font-size:clamp(17px,2.4vw,24px);line-height:1.6;margin-top:26px}
+  .types .names{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:14px 30px;font-family:var(--font-display);font-size:clamp(15px,2vw,19px);color:#e7dcf1}
+  .types .names span{position:relative;padding-bottom:4px}
+  .types .names span::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);transition:width .4s}
+  .types .names span:hover::after{width:100%}
+  .types .names .sep{color:var(--purple-glow);opacity:.6}
+  /* ORIGINALS */
+  .originals{text-align:center;border-top:1px solid var(--line);background:radial-gradient(circle at 50% 0%,rgba(162,79,208,.22),transparent 55%),linear-gradient(180deg,var(--ink-2),var(--ink))}
+  .originals .inner{max-width:1000px;margin:0 auto}
+  .originals h2 .grad2,.reel h2 .grad2{background:linear-gradient(100deg,var(--gold),var(--purple-glow));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .originals p.phrase{color:var(--muted);font-size:clamp(16px,2.2vw,22px);line-height:1.6;margin:22px auto 0;max-width:640px}
+  .orig-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:46px}
+  @media(max-width:560px){.orig-grid{grid-template-columns:1fr}}
+  .orig-card{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.5);text-decoration:none}
+  .orig-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  .orig-card:hover img{transform:scale(1.06)}
+  .orig-card .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,7,16,.15) 0%,rgba(12,7,16,0) 28%,rgba(12,7,16,.4) 58%,rgba(12,7,16,.9) 100%)}
+  .orig-card .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;animation:pulse 2.6s infinite;transition:transform .3s}
+  .orig-card:hover .play{transform:translate(-50%,-50%) scale(1.1)}
+  .orig-card .meta{position:absolute;left:16px;right:16px;bottom:15px;text-align:left}
+  .orig-card .meta .tag{display:inline-block;font-family:var(--font-display);font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:4px 9px;border-radius:20px;margin-bottom:10px}
+  .orig-card .meta h3{font-family:var(--font-display);font-weight:600;color:#fff;font-size:clamp(15px,1.5vw,17px);line-height:1.2;text-shadow:0 2px 20px rgba(0,0,0,.7)}
+  .orig-card .meta .chan{color:#e7dcf1;font-size:12px;margin-top:6px}
+  .originals .cta{margin-top:30px}
+  /* PRENSA */
+  .press{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--ink),var(--ink-2))}
+  .press .inner{max-width:1100px;margin:0 auto}
+  .press p.phrase{color:var(--muted);font-size:clamp(16px,2.2vw,20px);line-height:1.6;margin-top:22px;max-width:620px}
+  .press-list{margin-top:50px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  @media(max-width:600px){.press-list{grid-template-columns:1fr}}
+  .p-item{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.02);text-decoration:none;color:inherit;transition:border-color .3s,transform .3s}
+  a.p-item:hover{border-color:rgba(245,166,35,.55);transform:translateY(-4px)}
+  .p-thumb{position:relative;aspect-ratio:16/9;background:radial-gradient(circle at 30% 30%,rgba(162,79,208,.35),transparent 60%),var(--card);overflow:hidden}
+  .p-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  a.p-item:hover .p-thumb img{transform:scale(1.05)}
+  .p-thumb .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+  .p-thumb .mark{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;font-family:var(--font-display);font-weight:700;font-size:clamp(24px,2.8vw,34px);letter-spacing:-.02em;color:rgba(255,255,255,.85)}
+  .p-thumb video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+  .p-thumb img.shot{object-position:center;background:#fff}
+  .p-thumb .mark.logo{gap:18px}
+  .p-thumb .glogo{width:clamp(56px,7vw,84px);height:auto;filter:drop-shadow(0 6px 24px rgba(0,0,0,.4))}
+  .p-thumb .mark .x{font-weight:400;color:var(--muted);font-size:.8em}
+  .p-thumb .mark .oc{text-align:left;font-size:.7em;line-height:1.05}
+  .p-thumb .mark .oc small{font-size:.6em;font-weight:500;letter-spacing:.04em;color:var(--muted)}
+  .p-body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .p-meta{display:flex;gap:10px;align-items:center;font-family:var(--font-display);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+  .p-meta .d{color:var(--muted)}
+  .p-body h3{font-family:var(--font-display);font-weight:600;font-size:18px;line-height:1.25;color:#fff}
+  .p-body p{color:var(--muted);font-size:14px;line-height:1.6}
+  .p-body .go{margin-top:auto;padding-top:6px;font-family:var(--font-display);font-size:13px;color:#e7dcf1}
+  /* SERIE VERTICAL */
+  .serie{margin-top:70px;text-align:left}
+  .serie-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+  .serie-head h3{font-family:var(--font-display);font-weight:700;font-size:clamp(24px,3.2vw,38px);letter-spacing:-.02em;color:#fff}
+  .serie-head p{color:var(--muted);font-size:15px;line-height:1.6;max-width:420px}
+  .serie-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  @media(max-width:760px){.serie-grid{grid-template-columns:1fr 1fr}}
+  .v-card{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--card);text-decoration:none;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .v-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+  .v-card:hover img{transform:scale(1.06)}
+  .v-card .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,7,16,0) 45%,rgba(12,7,16,.92) 100%)}
+  .v-card .ep{position:absolute;left:14px;right:14px;bottom:14px}
+  .v-card .ep span{display:block;font-family:var(--font-display);font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+  .v-card .ep b{display:block;margin-top:4px;font-family:var(--font-display);font-weight:600;font-size:15px;color:#fff}
+  /* REEL */
+  .reel .inner{max-width:1100px;margin:0 auto;text-align:center}
+  .reel-frame{position:relative;margin-top:34px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.03)}
+  .reel-frame iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+  /* FOUNDER */
+  .founder-wrap{background:linear-gradient(180deg,var(--ink),var(--ink-2));border-top:1px solid var(--line)}
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center;max-width:1280px;margin:0 auto}
+  @media(max-width:860px){.split{grid-template-columns:1fr}}
+  .txt p.lead{color:var(--muted);font-size:clamp(15px,1.7vw,18px);line-height:1.7;margin-top:22px;max-width:520px}
+  .photo{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(140deg,var(--purple-deep),var(--ink-2));border:1px solid rgba(255,255,255,.09);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .photo .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--muted);text-align:center;padding:24px}
+  .photo .ph .ic{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:24px}
+  .photo .ph small{font-size:12px;letter-spacing:1px;text-transform:uppercase}
+  .photo .badge{position:absolute;top:14px;left:14px;background:rgba(12,7,16,.7);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);padding:7px 14px;border-radius:50px;font-family:var(--font-display);font-size:12px;color:#fff}
+  /* CONTACTO */
+  .contact{position:relative;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(162,79,208,.4),transparent 55%),linear-gradient(180deg,var(--ink-2),var(--purple-deep));overflow:hidden;border-top:1px solid var(--line)}
+  .contact h2{margin:0 auto;max-width:900px}
+  .contact p.lead{color:var(--muted);max-width:560px;margin:24px auto 0;font-size:18px;line-height:1.6}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:900px;margin:56px auto 0;text-align:left}
+  @media(max-width:720px){.steps{grid-template-columns:1fr}}
+  .step{padding:26px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+  .step .n{font-family:var(--font-display);font-size:40px;font-weight:700;color:var(--gold);line-height:1}
+  .step h4{font-family:var(--font-display);margin:14px 0 8px;font-size:18px}
+  .step p{color:var(--muted);font-size:14px;line-height:1.6}
+  .contact-cta{margin-top:56px}
+  .whats{background:#25D366;color:#062e18}
+  .whats:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 14px 40px rgba(37,211,102,.4)}
+  footer{padding:44px clamp(20px,5vw,64px);border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;background:var(--ink)}
+  footer .brand{color:#fff}
+  footer .fnote{color:var(--muted);font-size:13px}
+  footer .socials{display:flex;gap:18px}
+  footer .socials a{color:var(--muted);text-decoration:none;font-size:14px;transition:color .3s}
+  footer .socials a:hover{color:var(--gold)}
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  .fab{position:fixed;bottom:24px;right:24px;z-index:180;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(37,211,102,.45);text-decoration:none;transition:transform .3s}
+  .fab:hover{transform:scale(1.1)}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<nav class="top">
+  <div class="brand"><span class="dot"></span>BURNEE</div>
+  <div class="nav-right">
+  <div class="nav-links">
+    <a href="#originals">Originals</a>
+    <a href="#servicios">What we do</a>
+    <a href="#prensa">Press</a>
+    <a href="#fundador">About</a>
+    <a href="#contacto">Contact</a>
+  </div>
+    <div class="lang"><a href="/" hreflang="es" lang="es">ES</a><span style="opacity:.4">/</span><a href="/en/" hreflang="en" lang="en" class="on" aria-current="page">EN</a></div>
+  </div>
+</nav>
+<!-- ============ HERO — VIDEO DE FONDO A PANTALLA COMPLETA (YouTube) ============ -->
+<header class="hero">
+  <div class="hero-fallback"></div>
+  <!-- 🎬 VIDEO DE FONDO DESDE YOUTUBE — ID ya cargado: n_qRX6oIG3Y ("Spot 2026")
+       ⚠️ Ojo: el video NO se reproduce abriendo el archivo con doble clic (file://).
+       Recién funciona cuando la página está publicada en https (Netlify). Es normal.
+       Para cambiar el video: reemplazá las 2 apariciones del ID (después de /embed/ y en playlist=). -->
+  <div class="yt-bg">
+    <iframe
+      src="https://www.youtube-nocookie.com/embed/n_qRX6oIG3Y?autoplay=1&mute=1&loop=1&playlist=n_qRX6oIG3Y&controls=0&showinfo=0&modestbranding=1&rel=0&playsinline=1&disablekb=1&fs=0&iv_load_policy=3&start=0"
+      title="Reel Burnee" allow="autoplay; encrypted-media" frameborder="0"></iframe>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <span class="eyebrow"><span class="line"></span>AI film studio · Mendoza, Argentina</span>
+    <h1 class="mega">
+      <span class="row"><span>WE MAKE</span></span>
+      <span class="row"><span>FILMS</span></span>
+      <span class="row"><span class="grad">WITH AI</span></span>
+    </h1>
+    <p class="hero-sub">Feature films, series and cinematic advertising made with human-directed artificial intelligence. What used to be impossible to shoot, we now produce. <strong style="color:#fff">The future is now.</strong></p>
+    <div class="hero-cta">
+      <a href="#contacto" class="btn btn-gold">I want my video ▸</a>
+      <a href="#servicios" class="btn btn-ghost">What we do</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="mouse"></div>Scroll</div>
+</header>
+<!-- ============ REEL (YouTube) ============ -->
+<section class="block reel" id="reel">
+  <div class="inner reveal">
+    <div class="kicker" style="justify-content:center">Reel · Ventana Sur 2026</div>
+    <h2 class="big">AI cinema,<br><span class="grad2">made in Mendoza.</span></h2>
+    <div class="reel-frame">
+      <iframe src="https://www.youtube-nocookie.com/embed/EXsIQWglZOs?rel=0&modestbranding=1&playsinline=1" title="Reel Burnee Creativo · Ventana Sur 2026" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy" frameborder="0"></iframe>
+    </div>
+  </div>
+</section>
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="m">CINEMATIC <b>·</b> ADVERTISING <b>·</b> NARRATIVE <b>·</b> MICRO-DRAMAS <b>·</b> BRAND UNIVERSES <b>·</b> AI-DRIVEN <b>·</b></span>
+    <span class="m">CINEMATIC <b>·</b> ADVERTISING <b>·</b> NARRATIVE <b>·</b> MICRO-DRAMAS <b>·</b> BRAND UNIVERSES <b>·</b> AI-DRIVEN <b>·</b></span>
+  </div>
+</div>
+<!-- ============ ORIGINALS ============ -->
+<section class="block originals" id="originals">
+  <div class="inner reveal">
+    <div class="kicker" style="justify-content:center"><span class="num">01</span> — Our own productions</div>
+    <h2 class="big"><span class="grad2">Originals</span></h2>
+    <p class="phrase">We don’t just produce for brands: we create our own stories with AI. Take a look at what we’re making.</p>
+
+    <!-- 🎬 ORIGINALS — para cambiar/agregar un video: copiá un bloque <a class="orig-card"> y reemplazá
+         el ID de YouTube (aparece 3 veces por tarjeta: href, src de la miniatura y el fallback), el título y el canal. -->
+    <div class="orig-grid">
+
+
+      <a class="orig-card" href="https://www.youtube.com/watch?v=mgwOmVByQfs" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/mgwOmVByQfs/maxresdefault.jpg"
+             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mgwOmVByQfs/hqdefault.jpg'"
+             alt="Crossing of the Andes: Battle of Guardia Vieja. Episode 2">
+        <div class="veil"></div>
+        <div class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0c0710"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="meta">
+          <span class="tag">▸ Original</span>
+          <h3>Crossing of the Andes: Battle of Guardia Vieja · Ep. 2</h3>
+          <div class="chan">La hora de los pueblos ↗</div>
+        </div>
+      </a>
+
+      <a class="orig-card" href="https://www.youtube.com/watch?v=CrlUChKhT0g" target="_blank" rel="noopener">
+        <img src="https://i.ytimg.com/vi/CrlUChKhT0g/maxresdefault.jpg"
+             onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CrlUChKhT0g/hqdefault.jpg'"
+             alt="TWO PENSIONERS — AI Short Film">
+        <div class="veil"></div>
+        <div class="play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0c0710"><path d="M8 5v14l11-7z"/></svg></div>
+        <div class="meta">
+          <span class="tag">▸ Short Film</span>
+          <h3>TWO PENSIONERS · AI Short Film</h3>
+          <div class="chan">Higgsfield Global Film Festival 2026 ↗</div>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- 📱 SERIE VERTICAL "Prohibido decir IA" — para sumar un capítulo copiá un <a class="v-card"> y cambiá el ID del short (2 veces) y el texto. -->
+    <div class="serie">
+      <div class="serie-head">
+        <h3>Prohibido decir IA <small style="font-weight:400;opacity:.6;font-size:.6em">(“Don’t Say AI”)</small></h3>
+        <p>Our vertical series, episode by episode. Made to be watched on your phone. In Spanish.</p>
+      </div>
+      <div class="serie-grid">
+        <a class="v-card" href="https://www.youtube.com/shorts/NPByIuGs0BQ" target="_blank" rel="noopener">
+          <img loading="lazy" src="https://i.ytimg.com/vi/NPByIuGs0BQ/hqdefault.jpg" alt="Prohibido decir IA — Episode 1">
+          <div class="veil"></div>
+          <div class="ep"><span>Episode 1</span><b>Prohibido decir IA ↗</b></div>
+        </a>
+        <a class="v-card" href="https://www.youtube.com/shorts/_zmIC58-Mco" target="_blank" rel="noopener">
+          <img loading="lazy" src="https://i.ytimg.com/vi/_zmIC58-Mco/hqdefault.jpg" alt="Prohibido decir IA — Episode 2 · Part 1">
+          <div class="veil"></div>
+          <div class="ep"><span>Episode 2 · Part 1</span><b>Prohibido decir IA ↗</b></div>
+        </a>
+        <a class="v-card" href="https://www.youtube.com/shorts/XjpT6KeDHHs" target="_blank" rel="noopener">
+          <img loading="lazy" src="https://i.ytimg.com/vi/XjpT6KeDHHs/hqdefault.jpg" alt="Prohibido decir IA — Episode 2 · Part 2">
+          <div class="veil"></div>
+          <div class="ep"><span>Episode 2 · Part 2</span><b>Prohibido decir IA ↗</b></div>
+        </a>
+        <a class="v-card" href="https://www.youtube.com/shorts/3KrBZZPNRfs" target="_blank" rel="noopener">
+          <img loading="lazy" src="https://i.ytimg.com/vi/3KrBZZPNRfs/hqdefault.jpg" alt="Prohibido decir IA — Episode 2 · Part 3">
+          <div class="veil"></div>
+          <div class="ep"><span>Episode 2 · Part 3</span><b>Prohibido decir IA ↗</b></div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ TIPOS DE VIDEO — título + frase ============ -->
+<section class="block types" id="servicios">
+  <div class="inner reveal">
+    <div class="kicker" style="justify-content:center"><span class="num">02</span> — What we do</div>
+    <h2 class="big">A format for<br>every goal.</h2>
+    <p class="phrase">From an express piece you needed yesterday to a complete narrative universe for your brand. You bring the idea; we turn it into images.</p>
+    <div class="names">
+      <span>Digital Asset</span><span class="sep">/</span>
+      <span>AI Video Pack</span><span class="sep">/</span>
+      <span>Commercials</span><span class="sep">/</span>
+      <span>Express Video</span>
+    </div>
+  </div>
+</section>
+<!-- ============ PRENSA ============ -->
+<section class="block press" id="prensa">
+  <div class="inner reveal">
+    <div class="kicker"><span class="num">03</span> — In the media</div>
+    <h2 class="big">Press and talks.</h2>
+    <p class="phrase">Lucciano Art in the press, on stage and at international competitions, talking about making AI films from Mendoza. Interviews are in Spanish.</p>
+    <!-- 📰 PRENSA — se arma sola desde la lista PRENSA del script al final de la página.
+         Para sumar una nota, agregá un objeto { medio, fecha, titulo, texto, youtube, link }.
+         youtube = solo el ID del video (lo que va después de watch?v=). Si lo dejás vacío, la tarjeta sale sin miniatura. -->
+    <div class="press-list" id="press-list"></div>
+  </div>
+</section>
+<!-- ============ FUNDADOR ============ -->
+<section class="block founder-wrap" id="fundador">
+  <div class="split reveal">
+    <div class="media">
+      <div class="photo">
+        <span class="badge">👋 The founder</span>
+        <img src="/Lucci.jpeg" alt="Founder of Burnee">
+      </div>
+    </div>
+    <div class="txt">
+      <div class="kicker"><span class="num">04</span> — Who’s behind it</div>
+      <h2 class="big">Behind Burnee<br>there’s an obsession.</h2>
+      <p class="lead">I’m Lucciano Art, and I direct every project. Burnee was born from a simple idea: AI doesn’t replace creativity, it amplifies it. I combine narrative vision with the best tools in the world so your brand can tell stories that used to be impossible to produce, with today’s speed and cost.</p>
+      <p class="lead">We work from Mendoza, Argentina, for clients around the world. Every video is <strong style="color:#fff">assisted production</strong>: human direction, AI execution.</p>
+      <div class="hero-cta" style="animation:none;opacity:1;margin-top:32px;justify-content:flex-start">
+        <a href="#contacto" class="btn btn-gold">Let’s work together ▸</a>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ CONTACTO ============ -->
+<section class="block contact" id="contacto">
+  <div class="reveal">
+    <div class="kicker" style="justify-content:center"><span class="num">05</span> — How we work</div>
+    <h2 class="big">Your next video<br>starts with a message.</h2>
+    <p class="lead">No endless forms, no runaround. Message us with your idea and we’ll send you a proposal within 24 hours.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Tell us your idea</h4><p>A WhatsApp message with what you need. No commitment.</p></div>
+      <div class="step"><div class="n">2</div><h4>Tailored proposal</h4><p>We send you the format, scope and price in US dollars. Clear from the start.</p></div>
+      <div class="step"><div class="n">3</div><h4>We produce and deliver</h4><p>Creative direction + AI. Your video, ready to publish.</p></div>
+    </div>
+    <div class="contact-cta">
+      <!-- 📱 REEMPLAZÁ el número (formato internacional sin + ni espacios) -->
+      <a href="https://wa.me/5492613027647?text=Hi%20Burnee!%20I%27d%20like%20info%20about%20an%20AI%20video" class="btn whats" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="#062e18"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm5.9 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l2 .9c.3.2.5.3.5.4.1.2.1.7-.1 1.1z"/></svg>
+        Message us on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="brand"><span class="dot"></span>BURNEE CREATIVO</div>
+  <div class="fnote">AI video · Mendoza, Argentina · The future is now</div>
+  <div class="socials">
+    <a href="https://instagram.com/burneecreativo" target="_blank" rel="noopener">Instagram ↗</a>
+    <a href="https://wa.me/5492613027647" target="_blank" rel="noopener">WhatsApp ↗</a>
+  </div>
+</footer>
+<a class="fab" href="https://wa.me/5492613027647?text=Hi%20Burnee!" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm5.9 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.2-.3.5-.4.7-.4h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l2 .9c.3.2.5.3.5.4.1.2.1.7-.1 1.1z"/></svg>
+</a>
+<script>
+  // 📰 Notas de prensa (la más nueva primero)
+  const PRENSA=[
+    {medio:'Tveo Tecno · Supercanal',fecha:'Nov 26, 2026',titulo:'Making films with AI',
+     texto:'Interview on Supercanal’s tech show about AI filmmaking and the Google final in New York. Excerpt, in Spanish.',video:'/video/tveo-tecno.mp4',youtube:'',link:''},
+    {medio:'FLAT',fecha:'Nov 20, 2026',titulo:'Talk: “AI Cinema”',
+     texto:'Fifteen minutes on continuity, directors who reject AI, and how to compete as an equal in the international market. In Spanish.',youtube:'xXYsi1mfYdQ',link:''},
+    {medio:'Canal 7 Mendoza · Hola Mza',fecha:'Nov 18, 2026',titulo:'Making an AI film in 10 minutes',
+     texto:'Lucciano Art in the Hola Mza studio: what it’s like to compete making AI films against the clock, in the challenge organized by The One Club for Creativity and Google. Excerpt, in Spanish.',video:'/video/canal7-hola-mza.mp4',youtube:'',link:''},
+    {medio:'Diario UNO',fecha:'Nov 15, 2026',titulo:'An AI film in 10 minutes: a Mendoza filmmaker awarded by Google will compete in New York',
+     texto:'Interview with Lucciano Art about the AI Creative Challenge, Burnee Creativo and his films made with artificial intelligence. In Spanish.',youtube:'',img:'/img/diario-uno.jpg',
+     link:'https://www.diariouno.com.ar/emprendedores/hacer-cine-ia-10-minutos-un-mendocino-fue-premiado-google-y-competira-nueva-york-n1612483'},
+    {medio:'YouTube · Lucciano Art',fecha:'Nov 2026',titulo:'AI cinema: the real production process',
+     texto:'From script breakdown to final cut: how a film is made with artificial intelligence, step by step. In Spanish.',youtube:'3VAjfeNKsY8',link:''},
+    {medio:'Google × The One Club for Creativity',fecha:'Oct 2026',titulo:'Representing Argentina at the Google × The One Club world final',
+     texto:'Lucciano won the AI Creative Challenge in Buenos Aires and will represent Argentina at the world final in New York in February 2027, against 16 countries. Excerpt from the official film of the night.',youtube:'',logo:'google',video:'/video/google-ai-challenge.mp4',link:'https://creativechallenge.ai'}
+  ];
+  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  document.getElementById('press-list').innerHTML=PRENSA.map(n=>{
+    if(n.video){
+      const v='<video controls playsinline preload="none" poster="'+n.video.replace('.mp4','.jpg')+'" src="'+n.video+'"></video>';
+      return '<div class="p-item"><div class="p-thumb">'+v+'</div><div class="p-body"><div class="p-meta"><span>'+esc(n.medio)+'</span><span class="d">'+esc(n.fecha)+'</span></div><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.texto)+'</p><div class="go">▶ Watch the excerpt'+(n.link?' · <a href="'+n.link+'" target="_blank" rel="noopener" style="color:inherit">Read the article ↗</a>':'')+'</div></div></div>';
+    }
+    const url=n.youtube?'https://www.youtube.com/watch?v='+n.youtube:n.link;
+    const thumb=n.youtube
+      ?'<img loading="lazy" src="https://i.ytimg.com/vi/'+n.youtube+'/maxresdefault.jpg" onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/'+n.youtube+'/hqdefault.jpg\'" alt="'+esc(n.titulo)+'"><div class="play"><svg width="20" height="20" viewBox="0 0 24 24" fill="#0c0710"><path d="M8 5v14l11-7z"/></svg></div>'
+      :n.img?'<img class="shot" loading="lazy" src="'+n.img+'" alt="'+esc(n.titulo)+'">':(n.logo==='google'?'<div class="mark logo"><svg class="glogo" viewBox="0 0 48 48" aria-label="Google"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span class="x">×</span><span class="oc">The One Club<br><small>for Creativity</small></span></div>':'<div class="mark">'+esc(n.medio)+'</div>');
+    const go=n.youtube?'Watch on YouTube ↗':(n.link?'Read the article ↗':'Video coming soon');
+    const inner='<div class="p-thumb">'+thumb+'</div><div class="p-body"><div class="p-meta"><span>'+esc(n.medio)+'</span><span class="d">'+esc(n.fecha)+'</span></div><h3>'+esc(n.titulo)+'</h3><p>'+esc(n.texto)+'</p><div class="go">'+go+'</div></div>';
+    return url?'<a class="p-item" href="'+url+'" target="_blank" rel="noopener">'+inner+'</a>':'<div class="p-item">'+inner+'</div>';
+  }).join('');
+</script>
+<script>
+  const bar=document.getElementById('progress');
+  addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  },{passive:true});
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6d1ae145eee84d79ab9bf4afc39a4d71"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
