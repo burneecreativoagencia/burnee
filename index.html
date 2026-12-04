@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Burnee Creativo — Cine con IA · The Future is Now</title>
 <meta name="description" content="Burnee Creativo · Estudio de cine con IA en Mendoza, Argentina. Contenido cinematográfico, publicitario y narrativo hecho con inteligencia artificial dirigida.">
+<link rel="alternate" hreflang="es" href="https://burneecreativo.com.ar/">
+<link rel="alternate" hreflang="en" href="https://burneecreativo.com.ar/en/">
+<link rel="alternate" hreflang="x-default" href="https://burneecreativo.com.ar/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -30,6 +33,12 @@
   .nav-links a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;letter-spacing:.3px;opacity:.85;transition:opacity .3s}
   .nav-links a:hover{opacity:1}
   @media(max-width:760px){.nav-links{display:none}}
+  .lang{display:flex;gap:4px;align-items:center;font-family:var(--font-display);font-size:13px;font-weight:600;letter-spacing:1px;color:#fff;margin-left:28px}
+  .lang a{color:#fff;text-decoration:none;opacity:.5;padding:4px 6px;transition:opacity .3s}
+  .lang a:hover{opacity:1}
+  .lang a.on{opacity:1;border-bottom:2px solid #fff}
+  .nav-right{display:flex;align-items:center}
+  @media(max-width:760px){.lang{margin-left:0}}
   /* HERO */
   .hero{position:relative;height:100vh;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;overflow:hidden;padding-bottom:clamp(70px,10vh,120px)}
   .hero-fallback{position:absolute;inset:0;z-index:0;
@@ -190,12 +199,15 @@
 <div class="progress" id="progress"></div>
 <nav class="top">
   <div class="brand"><span class="dot"></span>BURNEE</div>
+  <div class="nav-right">
   <div class="nav-links">
     <a href="#originals">Originals</a>
     <a href="#servicios">Qué hacemos</a>
     <a href="#prensa">Prensa</a>
     <a href="#fundador">Nosotros</a>
     <a href="#contacto">Contacto</a>
+  </div>
+    <div class="lang"><a href="/" hreflang="es" lang="es" class="on" aria-current="page">ES</a><span style="opacity:.4">/</span><a href="/en/" hreflang="en" lang="en">EN</a></div>
   </div>
 </nav>
 <!-- ============ HERO — VIDEO DE FONDO A PANTALLA COMPLETA (YouTube) ============ -->
