@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burnee Creativo · Presentation · AI Filmmaking</title>
+<meta name="description" content="Teasers, proofs of concept, VFX and vertical series made with artificial intelligence for producers, platforms and brands. Burnee Creativo, Mendoza, Argentina.">
+<link rel="canonical" href="https://burneecreativo.com.ar/en/presentation/">
+<link rel="alternate" hreflang="es" href="https://burneecreativo.com.ar/presentacion/">
+<link rel="alternate" hreflang="en" href="https://burneecreativo.com.ar/en/presentation/">
+<meta property="og:title" content="Burnee Creativo · Presentation · AI Filmmaking">
+<meta property="og:description" content="Teasers, proofs of concept, VFX and vertical series made with artificial intelligence for producers, platforms and brands. Burnee Creativo, Mendoza, Argentina.">
+<meta property="og:image" content="https://i.ytimg.com/vi/mgwOmVByQfs/maxresdefault.jpg">
+<meta property="og:url" content="https://burneecreativo.com.ar/en/presentation/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07060a;--ink:#f4f1f8;--mute:#a59fb2;--line:rgba(255,255,255,.12);--soft:rgba(255,255,255,.06);--gold:#F5A623;--violet:#a24fd0;--fd:'Space Grotesk',sans-serif;--fb:'Inter',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.grid-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+ radial-gradient(ellipse 60% 45% at 85% -5%,rgba(162,79,208,.22),transparent 70%),
+ radial-gradient(ellipse 40% 30% at 0% 40%,rgba(245,166,35,.07),transparent 70%),
+ linear-gradient(var(--soft) 1px,transparent 1px) 0 0/100% 88px;mask-image:linear-gradient(#000 0,#000 60%,transparent 100%)}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(7,6,10,.72);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:18px}
+.brand{font:700 19px var(--fd);letter-spacing:-.4px;text-decoration:none;display:flex;align-items:center;gap:9px}
+.brand i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+nav .links{display:flex;align-items:center;gap:24px;font-size:14px}
+nav .links a{text-decoration:none;opacity:.75}nav .links a:hover{opacity:1}
+nav .lang{font:600 12px var(--fd);letter-spacing:1.5px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px var(--fd);text-decoration:none;padding:14px 22px;border-radius:999px;border:1px solid var(--line);transition:.25s}
+.btn.p{background:var(--gold);color:#0b0710;border-color:var(--gold)}
+.btn.p:hover{box-shadow:0 0 0 6px rgba(245,166,35,.18)}
+.btn.s:hover{border-color:var(--ink)}
+nav .btn{padding:9px 16px;font-size:13px;opacity:1!important}
+@media(max-width:760px){nav .links .hide{display:none}}
+.k{font:600 12px var(--fd);letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px}
+.k:before{content:"";width:26px;height:1px;background:var(--gold)}
+h1,h2,h3{font-family:var(--fd);letter-spacing:-.025em;line-height:1.05;font-weight:600}
+h1{font-size:clamp(44px,7.4vw,96px);margin:22px 0 24px;font-weight:700}
+h2{font-size:clamp(30px,4.2vw,52px);margin:14px 0 18px}
+.g{background:linear-gradient(90deg,#fff 0%,#d9b3ef 45%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(17px,1.6vw,20px);color:#d6d0df;max-width:60ch}
+.hero{padding:clamp(56px,10vw,120px) 0 clamp(40px,6vw,72px)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.creds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:clamp(48px,7vw,84px)}
+.creds div{padding:22px 22px 0 0}
+.creds div+div{padding-left:22px;border-left:1px solid var(--line)}
+.creds b{display:block;font:600 14px var(--fd);letter-spacing:.3px;margin-bottom:6px}
+.creds span{font-size:14px;color:var(--mute)}
+section.b{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line)}
+.sub{color:var(--mute);max-width:62ch;font-size:17px}
+.vid{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line);cursor:pointer}
+.vid.v{aspect-ratio:9/16}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:.4s}
+.vid:hover img{opacity:1;transform:scale(1.02)}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:.25s}
+.vid.v .pl{width:44px;height:44px;margin:-22px 0 0 -22px}
+.vid:hover .pl{background:var(--gold);transform:scale(1.06)}
+.reel{margin-top:34px}
+.work{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center;margin-top:clamp(40px,6vw,64px)}
+.work.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.work.rev .media{order:2}
+.tag{font:600 12px var(--fd);letter-spacing:1.6px;text-transform:uppercase;color:var(--mute)}
+.work h3{font-size:clamp(24px,2.8vw,34px);margin:10px 0 12px}
+.work h3 i,.vs h3 i{font-style:normal;color:var(--mute);font-weight:500}
+.work p{color:#cfc8d9}
+.yt{display:inline-block;margin-top:16px;font:600 14px var(--fd);color:var(--gold);text-decoration:none}
+.vs{margin-top:clamp(48px,7vw,80px)}
+.vs .top{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+.vs .top div{max-width:60ch}
+.vs h3{font-size:clamp(24px,2.8vw,34px);margin:10px 0 10px}
+.vs p{color:#cfc8d9}
+.eps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ep small{display:block;font:500 13px var(--fd);color:var(--mute);margin-top:8px}
+.anim{margin-top:clamp(48px,7vw,80px);border:1px solid var(--line);border-radius:18px;padding:clamp(26px,4vw,48px);position:relative;overflow:hidden;
+ background:radial-gradient(ellipse 70% 120% at 100% 0%,rgba(162,79,208,.28),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.03),transparent)}
+.anim:after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;border:1px solid rgba(245,166,35,.35);border-radius:50%;box-shadow:0 0 0 40px rgba(245,166,35,.04),0 0 0 90px rgba(162,79,208,.05)}
+.anim h3{font-size:clamp(26px,3.2vw,40px);margin:10px 0 12px;position:relative;z-index:1}
+.anim p{max-width:54ch;color:#cfc8d9;position:relative;z-index:1}
+.anim .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:22px;position:relative;z-index:1}
+.pill{font:600 12px var(--fd);letter-spacing:1.5px;text-transform:uppercase;padding:8px 14px;border-radius:999px;border:1px dashed rgba(245,166,35,.6);color:var(--gold)}
+.blink{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:8px;animation:b 1.6s infinite}
+@keyframes b{50%{opacity:.2}}
+.serv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:34px}
+.serv>div{background:var(--bg);padding:clamp(22px,3vw,34px)}
+.serv .n{font:600 12px var(--fd);letter-spacing:1.6px;text-transform:uppercase;color:var(--gold)}
+.serv h3{font-size:24px;margin:10px 0 10px}
+.serv p{color:#cfc8d9;font-size:15px}
+.serv .f{margin-top:12px;font-size:14px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:34px;counter-reset:s}
+.steps div{border-top:1px solid var(--line);padding:18px 16px 0 0;position:relative}
+.steps div:before{counter-increment:s;content:"0" counter(s);font:600 13px var(--fd);color:var(--gold);letter-spacing:1px}
+.steps div:after{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.steps h3{font-size:19px;margin:8px 0 6px}
+.steps p{font-size:14px;color:var(--mute)}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.team>div{border:1px solid var(--line);border-radius:14px;padding:20px}
+.team h3{font-size:20px}
+.team .r{font:600 13px var(--fd);color:var(--gold);margin:4px 0 8px}
+.team p{font-size:14px;color:var(--mute)}
+.end{text-align:center;padding:clamp(72px,10vw,128px) 0}
+.end h2{max-width:18ch;margin:14px auto 16px}
+.end p{color:var(--mute);max-width:52ch;margin:0 auto}
+.end .k{justify-content:center}
+.end .ctas{justify-content:center}
+.small{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:26px;font-size:14px}
+.small a{color:var(--mute);text-decoration:none;border-bottom:1px solid var(--line)}
+.small a:hover{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mute);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:860px){.creds,.serv,.team{grid-template-columns:1fr}.creds div+div{border-left:0;padding-left:0}.work,.work.rev{grid-template-columns:1fr}.work.rev .media{order:0}.steps{grid-template-columns:1fr 1fr;gap:18px}.eps{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="grid-bg" aria-hidden="true"></div>
+<!-- Página de presentación generada. Link de agenda: constante CAL (si está vacía, los botones van al WhatsApp de Lucciano). -->
+<nav><div class="wrap">
+  <a class="brand" href="/en/"><i></i>Burnee</a>
+  <div class="links">
+    <a class="hide" href="#trabajos">Work</a>
+    <a class="hide" href="#servicios">Services</a>
+    <a class="lang" href="/presentacion/">ES</a>
+    <a class="btn p" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1JGglkDA-4WUFeaGhPWXIytymUlsTwKGujeMDsstj4eaUYuDUKr5tlqlTlnJw1KBxp46ZJR5SS" target="_blank" rel="noopener">Book a call</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="k">AI film studio · Mendoza, Argentina</div>
+  <h1>Show your film<br><span class=g>before you shoot it.</span></h1>
+  <p class="lede">We make teasers, proofs of concept, VFX and vertical series with directed artificial intelligence. For projects raising financing, looking for partners or finishing post-production, with cinema quality and on timelines that weren't possible before.</p>
+  <div class="ctas">
+    <a class="btn p" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1JGglkDA-4WUFeaGhPWXIytymUlsTwKGujeMDsstj4eaUYuDUKr5tlqlTlnJw1KBxp46ZJR5SS" target="_blank" rel="noopener">Book a 30-min video call <span aria-hidden="true">→</span></a>
+    <a class="btn s" href="#trabajos">See our work</a>
+  </div>
+  <div class="creds"><div><b>AI Creative Challenge · Google + The One Club</b><span>Lucciano won the Buenos Aires round and represents Argentina at the world final in New York, February 2027.</span></div><div><b>WAIFF · World AI Film Festival</b><span>The Battle of Guardia Vieja is a finalist at the international AI film festival.</span></div><div><b>Press</b><span>Canal 7 Mendoza, Supercanal and Diario UNO covered how we make films with AI.</span></div></div>
+</div></header>
+
+<section class="b"><div class="wrap">
+  <div class="k">Reel 2026</div>
+  <h2>One minute to see what we do.</h2>
+  <div class="reel"><div class="vid" data-yt="EXsIQWglZOs" role="button" tabindex="0" aria-label="Reel Burnee Creativo 2026"><img loading="lazy" src="https://i.ytimg.com/vi/EXsIQWglZOs/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/EXsIQWglZOs/hqdefault.jpg'" alt="Reel Burnee Creativo 2026"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b0710"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+</div></section>
+
+<section class="b" id="trabajos"><div class="wrap">
+  <div class="k">Original work</div>
+  <h2>What we've already made with AI.</h2>
+  <p class="sub">We don't only produce for others: we write, direct and finish our own films. It's the best proof of what we can do for your project.</p>
+
+  <div class="work">
+    <div class="media"><div class="vid" data-yt="mgwOmVByQfs" role="button" tabindex="0" aria-label="La Batalla de Guardia Vieja"><img loading="lazy" src="https://i.ytimg.com/vi/mgwOmVByQfs/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/mgwOmVByQfs/hqdefault.jpg'" alt="La Batalla de Guardia Vieja"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b0710"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+    <div><div class="tag">Historical drama · WAIFF finalist</div><h3>The Battle of Guardia Vieja</h3><p>An episode of our series on the Crossing of the Andes. Battles, crowds and period detail: what costs millions on a traditional shoot, made with AI.</p>
+      <a class="yt" href="https://www.youtube.com/watch?v=mgwOmVByQfs" target="_blank" rel="noopener">YouTube ↗</a></div>
+  </div>
+
+  <div class="work rev">
+    <div class="media"><div class="vid" data-yt="CrlUChKhT0g" role="button" tabindex="0" aria-label="Two Pensioners"><img loading="lazy" src="https://i.ytimg.com/vi/CrlUChKhT0g/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/CrlUChKhT0g/hqdefault.jpg'" alt="Two Pensioners"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b0710"><path d="M8 5v14l11-7z"/></svg></span></div></div>
+    <div><div class="tag">Short film · Higgsfield Global Film Festival 2026</div><h3>Two Pensioners</h3><p>A fiction short whose characters carry the drama and emotion from start to finish. Acting, continuity and staging with AI.</p>
+      <a class="yt" href="https://www.youtube.com/watch?v=CrlUChKhT0g" target="_blank" rel="noopener">YouTube ↗</a></div>
+  </div>
+
+  <div class="vs">
+    <div class="top"><div><div class="tag">Vertical series · Microdrama</div><h3>Prohibido decir IA <i>(Don't Say AI)</i></h3><p>Our series for mobile, episode by episode. The format platforms and brands want today: short episodes, strong hooks, production at volume.</p></div>
+      <a class="yt" href="https://www.youtube.com/@luccianoart/shorts" target="_blank" rel="noopener">YouTube Shorts ↗</a></div>
+    <div class="eps"><div class="ep"><div class="vid v" data-yt="NPByIuGs0BQ" role="button" tabindex="0" aria-label="Prohibido decir IA · Ep. 1"><img loading="lazy" src="https://i.ytimg.com/vi/NPByIuGs0BQ/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/NPByIuGs0BQ/hqdefault.jpg'" alt="Prohibido decir IA · Ep. 1"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b0710"><path d="M8 5v14l11-7z"/></svg></span></div><small>Ep. 1</small></div><div class="ep"><div class="vid v" data-yt="_zmIC58-Mco" role="button" tabindex="0" aria-label="Prohibido decir IA · Ep. 2 · Part 1"><img loading="lazy" src="https://i.ytimg.com/vi/_zmIC58-Mco/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/_zmIC58-Mco/hqdefault.jpg'" alt="Prohibido decir IA · Ep. 2 · Part 1"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b0710"><path d="M8 5v14l11-7z"/></svg></span></div><small>Ep. 2 · Part 1</small></div><div class="ep"><div class="vid v" data-yt="XjpT6KeDHHs" role="button" tabindex="0" aria-label="Prohibido decir IA · Ep. 2 · Part 2"><img loading="lazy" src="https://i.ytimg.com/vi/XjpT6KeDHHs/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/XjpT6KeDHHs/hqdefault.jpg'" alt="Prohibido decir IA · Ep. 2 · Part 2"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b0710"><path d="M8 5v14l11-7z"/></svg></span></div><small>Ep. 2 · Part 2</small></div><div class="ep"><div class="vid v" data-yt="3KrBZZPNRfs" role="button" tabindex="0" aria-label="Prohibido decir IA · Ep. 2 · Part 3"><img loading="lazy" src="https://i.ytimg.com/vi/3KrBZZPNRfs/hqdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/3KrBZZPNRfs/hqdefault.jpg'" alt="Prohibido decir IA · Ep. 2 · Part 3"><span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="#0b0710"><path d="M8 5v14l11-7z"/></svg></span></div><small>Ep. 2 · Part 3</small></div></div>
+  </div>
+
+  <div class="anim">
+    <div class="tag" style="color:var(--gold)"><span class="blink"></span>In production</div>
+    <h3>Animated feature film</h3>
+    <p>We're producing our first animated feature with AI. We'll share the first preview very soon.</p>
+    <div class="row"><span class="pill">Preview coming soon</span><a class="yt" style="margin:0" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1JGglkDA-4WUFeaGhPWXIytymUlsTwKGujeMDsstj4eaUYuDUKr5tlqlTlnJw1KBxp46ZJR5SS" target="_blank" rel="noopener">Ask to see it first →</a></div>
+  </div>
+</div></section>
+
+<section class="b" id="servicios"><div class="wrap">
+  <div class="k">Services</div>
+  <h2>What we can do for your project.</h2>
+  <div class="serv"><div><div class="n">To pitch and finance</div><h3>Teaser and proof of concept</h3><p>We turn the script into moving images: tone, world, characters and key scenes, ready for investors, funds, co-producers and platforms.</p><div class="f">Projects in development, labs and pitches.</div></div><div><div class="n">To finish</div><h3>AI VFX and finishing</h3><p>Creatures, fantasy worlds, set extensions and impossible shots, plus trailer and poster to go to market. Integrated with the footage you already shot.</p><div class="f">Films in production or post, and genre cinema.</div></div><div><div class="n">To produce at volume</div><h3>Vertical series and microdramas</h3><p>Our own AI production system to make many episodes at consistent quality, in Spanish, English or Portuguese.</p><div class="f">Platforms, production companies and brands.</div></div><div><div class="n">To develop</div><h3>Animation and visual development</h3><p>World and character design, animated storyboards and previsualization for animated series and features.</p><div class="f">Animation projects in development.</div></div></div>
+</div></section>
+
+<section class="b"><div class="wrap">
+  <div class="k">How we work</div>
+  <h2>From the first call to delivery.</h2>
+  <div class="steps"><div><h3>Call</h3><p>30 minutes on video: tell us about the project, its stage and what you need.</p></div><div><h3>Proposal</h3><p>Scope, timeline, deliverables and payment terms, in writing.</p></div><div><h3>Test</h3><p>A short piece to lock the style before full production.</p></div><div><h3>Production</h3><p>Progress reviews and revision rounds with your creative team.</p></div><div><h3>Delivery</h3><p>Masters in the formats your project, festival or platform requires.</p></div></div>
+  <h2 style="font-size:clamp(24px,2.6vw,32px);margin-top:clamp(48px,6vw,72px)">Who we are</h2>
+  <div class="team"><div><h3>Lucciano Baca</h3><div class="r">Creative director</div><p>Artist and director. Tells you first-hand how AI films get made.</p></div><div><h3>Iván</h3><div class="r">Production and clients</div><p>Process, delivery, payments and project management end to end.</p></div><div><h3>Martín</h3><div class="r">Relations</div><p>Connects you with the team and coordinates the schedule.</p></div></div>
+</div></section>
+
+<section class="b end" id="agenda"><div class="wrap">
+  <div class="k">Burnee Creativo</div>
+  <h2>Tell us about your project in 30 minutes.</h2>
+  <p>Pick a time that works for you and we'll talk on video. Or message us on WhatsApp.</p>
+  <div class="ctas">
+    <a class="btn p" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1JGglkDA-4WUFeaGhPWXIytymUlsTwKGujeMDsstj4eaUYuDUKr5tlqlTlnJw1KBxp46ZJR5SS" target="_blank" rel="noopener">Book a 30-min video call <span aria-hidden="true">→</span></a>
+  </div>
+  <div class="small">
+    <a href="https://wa.me/5492613027647" target="_blank" rel="noopener">WhatsApp Lucciano · wa.me/5492613027647</a>
+    <a href="https://wa.me/5492615451672" target="_blank" rel="noopener">WhatsApp Burnee · wa.me/5492615451672</a>
+    <a href="https://www.instagram.com/lucciano.art/" target="_blank" rel="noopener">@lucciano.art</a>
+    <a href="/presentacion/burnee-presentation-en.pdf" target="_blank" rel="noopener">Download the PDF presentation ↓</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Burnee Creativo · Mendoza, Argentina</span><a href="/en/" style="color:inherit">burneecreativo.com.ar</a></div></footer>
+
+<script>
+document.querySelectorAll('.vid').forEach(function(el){
+  function play(){
+    var id=el.dataset.yt,f=document.createElement('iframe');
+    f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.title=el.getAttribute('aria-label');
+    el.innerHTML='';el.appendChild(f);el.style.cursor='default';
+  }
+  el.addEventListener('click',play,{once:true});
+  el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();play();}});
+});
+</script>
+</body>
+</html>
