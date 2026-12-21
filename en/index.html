@@ -97,6 +97,33 @@
   .types .names span::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);transition:width .4s}
   .types .names span:hover::after{width:100%}
   .types .names .sep{color:var(--purple-glow);opacity:.6}
+  /* Servicios interactivos: chips + panel */
+  .types .inner{max-width:1040px}
+  .svc-groups{margin-top:44px;display:grid;gap:22px}
+  .svc-group{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px}
+  .svc-group .glabel{width:100%;font-family:var(--font-display);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);opacity:.75;margin-bottom:4px}
+  .svc-chip{font-family:var(--font-display);font-size:clamp(14px,1.8vw,17px);color:#e7dcf1;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:50px;padding:11px 20px;cursor:pointer;transition:border-color .25s,background .25s,color .25s,transform .25s}
+  .svc-chip:hover{border-color:rgba(245,166,35,.55);transform:translateY(-2px)}
+  .svc-chip[aria-selected="true"]{background:linear-gradient(100deg,rgba(245,166,35,.16),rgba(162,79,208,.18));border-color:var(--gold);color:#fff}
+  .svc-chip .new{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-left:8px;vertical-align:middle}
+  .svc-panel{margin:34px auto 0;max-width:900px;text-align:left;border:1px solid var(--line);border-radius:22px;padding:clamp(24px,4vw,42px);background:radial-gradient(circle at 100% 0%,rgba(162,79,208,.16),transparent 55%),var(--ink-2);position:relative;overflow:hidden}
+  .svc-panel::before{content:'';position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--purple-glow),transparent)}
+  .svc-panel.swap{animation:svcIn .45s ease}
+  @keyframes svcIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .svc-panel .sk{font-family:var(--font-display);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold)}
+  .svc-panel h3{font-family:var(--font-display);font-size:clamp(24px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;color:#fff;margin:10px 0 12px}
+  .svc-panel .lead2{color:var(--muted);font-size:clamp(15px,1.9vw,18px);line-height:1.6;max-width:720px}
+  .svc-cols{display:grid;grid-template-columns:1.4fr 1fr;gap:28px;margin-top:26px}
+  .svc-cols h4{font-family:var(--font-display);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:#fff;opacity:.8;margin-bottom:12px}
+  .svc-cols ul{list-style:none;display:grid;gap:10px}
+  .svc-cols li{color:#e7dcf1;font-size:15px;line-height:1.5;padding-left:20px;position:relative}
+  .svc-cols li::before{content:'';position:absolute;left:0;top:.6em;width:8px;height:2px;background:var(--gold)}
+  .svc-cols p{color:var(--muted);font-size:15px;line-height:1.55}
+  .svc-cols .ideal{margin-bottom:18px}
+  .svc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .svc-actions .ghost{font-family:var(--font-display);font-weight:600;font-size:15px;padding:16px 26px;border-radius:50px;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.22);transition:border-color .25s}
+  .svc-actions .ghost:hover{border-color:var(--gold)}
+  @media(max-width:720px){.svc-cols{grid-template-columns:1fr;gap:18px}.svc-chip{padding:10px 16px}}
   /* ORIGINALS */
   .originals{text-align:center;border-top:1px solid var(--line);background:radial-gradient(circle at 50% 0%,rgba(162,79,208,.22),transparent 55%),linear-gradient(180deg,var(--ink-2),var(--ink))}
   .originals .inner{max-width:1000px;margin:0 auto}
@@ -333,18 +360,14 @@
     </div>
   </div>
 </section>
-<!-- ============ TIPOS DE VIDEO — título + frase ============ -->
+<!-- ============ SERVICIOS — chips + panel. Los textos salen de la lista SERVICIOS del script al final. ============ -->
 <section class="block types" id="servicios">
   <div class="inner reveal">
     <div class="kicker" style="justify-content:center"><span class="num">02</span> — What we do</div>
     <h2 class="big">A format for<br>every goal.</h2>
-    <p class="phrase">From an express piece you needed yesterday to a complete narrative universe for your brand. You bring the idea; we turn it into images.</p>
-    <div class="names">
-      <span>Digital Asset</span><span class="sep">/</span>
-      <span>AI Video Pack</span><span class="sep">/</span>
-      <span>Commercials</span><span class="sep">/</span>
-      <span>Express Video</span>
-    </div>
+    <p class="phrase">From an express piece you needed yesterday to a series or a feature film. You bring the idea; we turn it into images.</p>
+    <div class="svc-groups" id="svc-groups" role="tablist" aria-label="Services"></div>
+    <div class="svc-panel" id="svc-panel" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
 <!-- ============ PRENSA ============ -->
@@ -454,6 +477,204 @@
     es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
   },{threshold:.15});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+  // 🎬 SERVICIOS — cada objeto es un botón; al tocarlo se muestra su panel.
+  // grupo: 'cine' o 'marcas'. ejemplo: {texto, href} o null. nuevo: true muestra la etiqueta.
+  const SERVICIOS=[
+ {
+  "id": "series",
+  "grupo": "cine",
+  "nuevo": true,
+  "nombre": "Vertical series",
+  "etiqueta": "Microdramas · 9:16",
+  "titulo": "Series made for the phone, episode by episode.",
+  "texto": "The format platforms and brands are looking for: short episodes, strong hooks and volume production. Built on our own AI system that keeps characters and locations identical across every episode.",
+  "incluye": [
+   "Series bible and scripts with a hook and cliffhanger in every episode",
+   "Consistent characters and locations from start to finish",
+   "Volume production in 9:16, with subtitles and music",
+   "Versions in Spanish, English or Portuguese"
+  ],
+  "ideal": "Microdrama platforms, production companies and brands that want to tell a story in instalments.",
+  "entrega": "Seasons or batches of episodes ready for TikTok, Reels, Shorts or the platform's app.",
+  "ejemplo": {
+   "texto": "Watch “Prohibido decir IA”",
+   "href": "#originals"
+  }
+ },
+ {
+  "id": "largos",
+  "grupo": "cine",
+  "nuevo": true,
+  "nombre": "Feature films",
+  "etiqueta": "Film · from pitch to screen",
+  "titulo": "From proof of concept to the finished film.",
+  "texto": "We support a feature at whatever stage it needs: to secure financing, to previsualize it before shooting, or to produce it with AI under human direction, animated or live action.",
+  "incluye": [
+   "Teaser and proof of concept for funds, labs, co-producers and platforms",
+   "Animated storyboard and previsualization of key scenes",
+   "Production of sequences or the full film with AI",
+   "Trailer, poster and masters for festivals and markets"
+  ],
+  "ideal": "Producers and directors with a script in development, in pitching or looking for co-production.",
+  "entrega": "From a 1 to 3 minute teaser to the finished film, depending on the project's stage.",
+  "ejemplo": {
+   "texto": "See our Originals",
+   "href": "#originals"
+  }
+ },
+ {
+  "id": "assets",
+  "grupo": "cine",
+  "nuevo": true,
+  "nombre": "Asset development",
+  "etiqueta": "Characters · locations · worlds",
+  "titulo": "Your project's world, ready to produce.",
+  "texto": "We design characters, locations and props once, with clear rules, so every shot, episode or piece keeps the same face, the same wardrobe and the same space.",
+  "incluye": [
+   "Characters with model sheets: turnarounds, expressions and wardrobe",
+   "Locations and sets, also as 3D environments to plan camera",
+   "Props, palette and the project's visual bible",
+   "A reference library ready to use in every scene"
+  ],
+  "ideal": "Series and films in development, animation projects, video games and brands with their own character.",
+  "entrega": "A visual bible and an asset library that your team or ours reuses across the whole production.",
+  "ejemplo": null
+ },
+ {
+  "id": "vfx",
+  "grupo": "cine",
+  "nuevo": true,
+  "nombre": "VFX",
+  "etiqueta": "AI visual effects",
+  "titulo": "Impossible shots, integrated with what you already filmed.",
+  "texto": "We use AI to add what couldn't be shot or would cost too much: creatures, fantasy worlds, crowds, set extensions and impossible shots, integrated with your footage.",
+  "incluye": [
+   "Creatures, characters and elements generated and composited into the shot",
+   "Set extensions, sky, background and period changes",
+   "Shot clean-up and object replacement",
+   "Light and color matching so everything looks like the same film"
+  ],
+  "ideal": "Films in production or post, genre cinema, series and commercials.",
+  "entrega": "Finished shots in your project's resolution and format, ready for the final cut.",
+  "ejemplo": null
+ },
+ {
+  "id": "upscaling",
+  "grupo": "cine",
+  "nuevo": true,
+  "nombre": "Content upscaling",
+  "etiqueta": "Restoration and 4K",
+  "titulo": "Your archive footage, in 4K.",
+  "texto": "We take old, low-resolution or heavily compressed video to big-screen quality with AI, to relaunch it on platforms, use it in a documentary or give it a second life on social media.",
+  "incluye": [
+   "AI upscaling to 4K",
+   "Removal of noise, compression artifacts, scratches and flicker",
+   "Color and sharpness recovery",
+   "Vertical versions for social media"
+  ],
+  "ideal": "Channels, producers and archives with a catalog to relaunch, documentaries with archive footage, institutions and brands with old videos.",
+  "entrega": "Remastered masters per episode, film or batch of videos, with a sample before processing everything.",
+  "ejemplo": null
+ },
+ {
+  "id": "activo",
+  "grupo": "marcas",
+  "nombre": "Digital Asset",
+  "etiqueta": "Brand universe",
+  "titulo": "A character or universe of your brand's own.",
+  "texto": "We create a character, a mascot or a visual world that belongs to your brand and shows up in every campaign, always the same.",
+  "incluye": [
+   "Character or visual universe design",
+   "Style sheet to use it in any piece",
+   "First launch pieces"
+  ],
+  "ideal": "Brands that want their own recognizable identity on video.",
+  "entrega": "The asset ready to reuse in campaigns, social media and advertising.",
+  "ejemplo": null
+ },
+ {
+  "id": "pack",
+  "grupo": "marcas",
+  "nombre": "AI Video Pack",
+  "etiqueta": "Social content",
+  "titulo": "Videos every month, consistently.",
+  "texto": "A bundle of short videos so your brand posts often and well, without filming every time.",
+  "incluye": [
+   "Ideas and scripts for each video",
+   "AI production and editing",
+   "Formats for Reels, TikTok and Shorts"
+  ],
+  "ideal": "Brands and businesses that need a steady presence on social media.",
+  "entrega": "A batch of videos ready to post.",
+  "ejemplo": null
+ },
+ {
+  "id": "publi",
+  "grupo": "marcas",
+  "nombre": "Commercials",
+  "etiqueta": "Spots",
+  "titulo": "A spot with a filmmaker's eye.",
+  "texto": "Advertising with creative direction and the visual scale AI makes possible, at today's cost and speed.",
+  "incluye": [
+   "Creative idea and script",
+   "AI production under human direction",
+   "Music, voice-over and versions per format"
+  ],
+  "ideal": "Launches, campaigns and brands that want to stand out.",
+  "entrega": "The spot in every format your campaign needs.",
+  "ejemplo": null
+ },
+ {
+  "id": "express",
+  "grupo": "marcas",
+  "nombre": "Express Video",
+  "etiqueta": "Fast",
+  "titulo": "The piece you needed yesterday.",
+  "texto": "A short, direct, well-made video in record time.",
+  "incluye": [
+   "One short AI piece",
+   "One round of revisions",
+   "Ready-to-post format"
+  ],
+  "ideal": "Special dates, urgent announcements and opportunities that won't wait.",
+  "entrega": "Your video ready in a few days.",
+  "ejemplo": null
+ }
+];
+  const SVC_TXT={"grupos": [{"id": "cine", "label": "For film and series"}, {"id": "marcas", "label": "For brands"}], "nuevo": "New", "incluye": "What's included", "ideal": "Ideal for", "entrega": "What you get", "cta": "Ask about this service", "wa": "Hi Burnee! I'd like info about: "};
+  (function(){
+    const groups=document.getElementById('svc-groups'),panel=document.getElementById('svc-panel');
+    if(!groups||!panel)return;
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const chips=[];
+    SVC_TXT.grupos.forEach(g=>{
+      const row=document.createElement('div');row.className='svc-group';
+      row.innerHTML='<div class="glabel">'+esc(g.label)+'</div>';
+      SERVICIOS.filter(s=>s.grupo===g.id).forEach(s=>{
+        const b=document.createElement('button');b.type='button';b.className='svc-chip';b.setAttribute('role','tab');
+        b.id='svc-'+s.id;b.setAttribute('aria-controls','svc-panel');
+        b.innerHTML=esc(s.nombre)+(s.nuevo?'<span class="new">'+esc(SVC_TXT.nuevo)+'</span>':'');
+        b.addEventListener('click',()=>show(s.id,true));
+        row.appendChild(b);chips.push(b);
+      });
+      groups.appendChild(row);
+    });
+    function show(id,anim){
+      const s=SERVICIOS.find(x=>x.id===id);if(!s)return;
+      chips.forEach(c=>c.setAttribute('aria-selected',c.id==='svc-'+id?'true':'false'));
+      panel.setAttribute('aria-labelledby','svc-'+id);
+      const wa='https://wa.me/5492613027647?text='+encodeURIComponent(SVC_TXT.wa+s.nombre);
+      panel.innerHTML='<div class="sk">'+esc(s.etiqueta)+'</div><h3>'+esc(s.titulo)+'</h3><p class="lead2">'+esc(s.texto)+'</p>'+
+        '<div class="svc-cols"><div><h4>'+esc(SVC_TXT.incluye)+'</h4><ul>'+s.incluye.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul></div>'+
+        '<div><div class="ideal"><h4>'+esc(SVC_TXT.ideal)+'</h4><p>'+esc(s.ideal)+'</p></div><h4>'+esc(SVC_TXT.entrega)+'</h4><p>'+esc(s.entrega)+'</p></div></div>'+
+        '<div class="svc-actions"><a class="btn btn-gold" target="_blank" rel="noopener" href="'+wa+'">'+esc(SVC_TXT.cta)+' ▸</a>'+
+        (s.ejemplo?'<a class="ghost" href="'+esc(s.ejemplo.href)+'">'+esc(s.ejemplo.texto)+'</a>':'')+'</div>';
+      if(anim){panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap');}
+    }
+    show(SERVICIOS[0].id,false);
+  })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "6d1ae145eee84d79ab9bf4afc39a4d71"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
